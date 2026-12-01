@@ -1,6 +1,6 @@
 // Redesign specs, one per level. Shapes are in world units (x right, z up; board about x -3..3, z -5.6..0.5).
 // Element unlocks follow the GDD: tunnel from level 7, conveyor from 12, frozen box (ice) from 17.
-import { Spec, rect, diff, poly, union } from './gen';
+import { Spec, rect, diff, poly, union, circle, inter } from './gen';
 
 const H = 'H' as const;
 const V = 'V' as const;
@@ -155,34 +155,6 @@ export const SPECS: Spec[] = [
     chunk: [4, 8],
   },
   {
-    id: 22,
-    name: 'Tunnel bị khóa',
-    challenge: '3 tunnel ở đáy, đường lên bị các cột box chặn, phải dọn đúng cột để tunnel nhả bus',
-    target: 2.5,
-    parts: [{ mask: rect(-3.0, -3.9, 3.0, 0.4), orient: V, dir: 'random', drop: 0.08 }],
-    tunnels: [
-      { x: -1.98, z: -4.9, out: 'up', n: 3 },
-      { x: 0, z: -4.9, out: 'up', n: 3 },
-      { x: 1.98, z: -4.9, out: 'up', n: 3 },
-    ],
-    colors: 6,
-    chunk: [3, 6],
-  },
-  {
-    id: 23,
-    name: 'Tường Box10',
-    challenge: 'Hai bức tường Box10 kẹp lõi Box4: box lớn chiếm slot lâu, phải chọn thứ tự để không kẹt slot',
-    target: 3.0,
-    parts: [
-      { mask: rect(-3.0, -0.8, 3.0, 0.45), orient: H, dir: 'random', w: [0, 0, 1], tag: 'wall' },
-      { mask: rect(-3.0, -5.45, 3.0, -4.2), orient: H, dir: 'random', w: [0, 0, 1], tag: 'wall' },
-      { mask: rect(-3.0, -4.15, 3.0, -0.85), orient: V, dir: 'random', w: [5, 1, 0] },
-    ],
-    ice: 3,
-    colors: 6,
-    chunk: [3, 6],
-  },
-  {
     id: 24,
     name: 'Mũi tên',
     challenge: 'Mũi tên chỉ lên: thân giữa chặn đường băng chuyền, hai cánh mở dần từ ngoài vào',
@@ -291,30 +263,6 @@ export const SPECS: Spec[] = [
     chunk: [3, 6],
   },
   {
-    id: 30,
-    name: 'Pháo đài',
-    challenge: 'Hard: 2 tunnel trong sân bắn ra hai bên tường, góc tường đóng băng, rồng vụn 7 màu',
-    target: 5.2,
-    parts: [
-      { mask: rect(-3.0, -0.85, 3.0, 0.45), orient: H, dir: 'in', pin: 0.5 },
-      { mask: rect(-3.0, -5.45, 3.0, -4.15), orient: H, dir: 'in', pin: 0.5 },
-      { mask: rect(-3.0, -4.1, -1.65, -0.9), orient: V, dir: 'random' },
-      { mask: rect(1.65, -4.1, 3.0, -0.9), orient: V, dir: 'random' },
-      { mask: rect(-1.6, -1.85, 1.6, -0.95), orient: H, dir: 'random', tag: 'yard' },
-      { mask: rect(-1.6, -4.05, 1.6, -3.2), orient: H, dir: 'random', tag: 'yard' },
-    ],
-
-    tunnels: [
-      { x: -0.45, z: -2.5, out: 'left', n: 4 },
-      { x: 0.45, z: -2.5, out: 'right', n: 4 },
-    ],
-    ice: 5,
-    iceDeep: true,
-    colors: 7,
-    chunk: [2, 4],
-    minExpert: 0.9,
-  },
-  {
     id: 31,
     name: 'Xoắn ốc',
     challenge: 'Dải box xoắn ốc vào tâm, tunnel ở tâm phải chờ 2 vòng phía trên mở; box đi ngang qua khe xoắn',
@@ -334,21 +282,6 @@ export const SPECS: Spec[] = [
     chunk: [3, 6],
   },
 
-  {
-    id: 33,
-    name: 'Dây chuyền băng',
-    challenge: 'Băng nằm sâu trong cột: phải mở cột trước, rồi mới có box bắn trúng băng',
-    target: 3.2,
-    parts: [
-      { mask: rect(-3.0, -1.95, 3.0, 0.4), orient: V, dir: 'random' },
-      { mask: rect(-3.0, -2.95, 3.0, -2.0), orient: H, dir: 'random', tag: 'band' },
-      { mask: rect(-3.0, -5.4, 3.0, -3.0), orient: V, dir: 'random', phase: 0.5 },
-    ],
-    ice: 6,
-    iceDeep: true,
-    colors: 6,
-    chunk: [3, 5],
-  },
   {
     id: 34,
     name: 'Kim tự tháp',
@@ -399,24 +332,6 @@ export const SPECS: Spec[] = [
     chunk: [3, 5],
   },
   {
-    id: 38,
-    name: 'Ngã tư tunnel',
-    challenge: '4 tunnel ở tâm bắn ra 4 hướng, mỗi hướng bị một khối chặn: chọn hướng nào mở trước',
-    target: 3.0,
-    parts: [
-      { mask: rect(-3.0, -2.45, 3.0, 0.45), orient: H, dir: 'random' },
-      { mask: rect(-3.0, -5.45, 3.0, -2.5), orient: V, dir: 'random' },
-    ],
-    tunnels: [
-      { x: 0, z: -1.6, out: 'up', n: 3 },
-      { x: 0, z: -3.4, out: 'down', n: 3 },
-      { x: -0.8, z: -2.5, out: 'left', n: 3 },
-      { x: 0.8, z: -2.5, out: 'right', n: 3 },
-    ],
-    colors: 6,
-    chunk: [3, 5],
-  },
-  {
     id: 40,
     name: 'Lâu đài',
     challenge: 'Hard cuối vòng: tường băng, 2 tunnel bắn ra tường, băng chuyền dưới chân, rồng vụn 8 màu',
@@ -439,5 +354,157 @@ export const SPECS: Spec[] = [
     colors: 8,
     chunk: [2, 3],
     minExpert: 0.9,
+  },
+  // ---- 2026-12-01: levels whose boxes sat in one solid block, given a shape with open lanes (thread "Redesign clustered box levels")
+  {
+    id: 4,
+    name: 'Cánh bướm',
+    challenge: 'Hai cánh box ngang mở ra hai bên, thân giữa là cột dọc: lấy từ mép cánh vào trong',
+    target: 1,
+    parts: [
+      { mask: poly([[-3.05, 0.3], [-0.8, -1.3], [-0.8, -3.5], [-3.05, -5.2]]), orient: H, dir: 'out', pin: 0.25, c: [0, -2.4] },
+      { mask: poly([[3.05, 0.3], [0.8, -1.3], [0.8, -3.5], [3.05, -5.2]]), orient: H, dir: 'out', pin: 0.25, c: [0, -2.4] },
+      { mask: rect(-0.36, -4.3, 0.36, -0.5), orient: V, dir: 'out', pin: 0.2, c: [0, -2.4] },
+    ],
+    colors: 6,
+    chunk: [4, 8],
+  },
+  {
+    id: 5,
+    name: 'Ba tầng so le',
+    challenge: 'Ba dải box lệch nhau, giữa các dải có lối trống: box dọc ở dải giữa bị hai dải ngang chặn',
+    target: 1.9,
+    parts: [
+      { mask: rect(-3.05, -1.2, 1.75, 0.45), orient: H, dir: 'random' },
+      { mask: rect(-1.75, -3.55, 3.05, -1.75), orient: V, dir: 'random' },
+      { mask: rect(-3.05, -5.45, 1.75, -4.1), orient: H, dir: 'random' },
+    ],
+    colors: 7,
+    chunk: [3, 6],
+  },
+  {
+    id: 6,
+    name: 'Vòng bát giác có lõi',
+    challenge: 'Vành bát giác bao quanh một lõi nhỏ, giữa vành và lõi là lối trống: mở vành để lõi có đường ra; mở khóa Shuffle',
+    target: 1.3,
+    parts: [
+      { mask: diff(poly([[-2.1, 0.45], [2.1, 0.45], [3.05, -0.5], [3.05, -4.5], [2.1, -5.45], [-2.1, -5.45], [-3.05, -4.5], [-3.05, -0.5]]), poly([[-0.9, -0.9], [0.9, -0.9], [1.6, -1.6], [1.6, -3.4], [0.9, -4.1], [-0.9, -4.1], [-1.6, -3.4], [-1.6, -1.6]]), rect(-3.1, -4.1, -1.65, -0.9), rect(1.65, -4.1, 3.1, -0.9)), orient: H, dir: 'out', pin: 0.35, c: [0, -2.5] },
+      { mask: union(rect(-3.05, -4.1, -1.65, -0.9), rect(1.65, -4.1, 3.05, -0.9)), orient: V, dir: 'out', pin: 0.35, c: [0, -2.5] },
+      { mask: rect(-0.75, -3.25, 0.75, -1.75), orient: V, dir: 'random' },
+    ],
+    colors: 6,
+    chunk: [4, 8],
+  },
+  {
+    id: 9,
+    name: 'Cửa sổ 2 ô',
+    challenge: 'Khung cửa sổ dày có 2 ô trống, 4 màu: box trên khung chặn nhau ở các góc giao; mở khóa Boost',
+    target: 1,
+    parts: [
+      { mask: union(rect(-3.05, -0.85, 3.05, 0.45), rect(-3.05, -5.45, 3.05, -4.15)), orient: H, dir: 'out', pin: 0.3, c: [0, -2.5] },
+      { mask: union(rect(-3.05, -4.1, -1.75, -0.9), rect(-0.4, -4.1, 0.4, -0.9), rect(1.75, -4.1, 3.05, -0.9)), orient: V, dir: 'out', pin: 0.3, c: [0, -2.5] },
+    ],
+    colors: 4,
+    chunk: [4, 8],
+  },
+  {
+    id: 22,
+    name: 'Ba cột đền',
+    challenge: '3 tunnel dưới chân 3 cột box, mái ngang phía trên: dọn đúng cột để tunnel nhả bus',
+    target: 1.9,
+    parts: [
+      { mask: rect(-3.05, -0.85, 3.05, 0.45), orient: H, dir: 'random' },
+      { mask: union(rect(-2.95, -4.4, -1.2, -1.1), rect(-0.88, -4.4, 0.88, -1.1), rect(1.2, -4.4, 2.95, -1.1)), orient: V, dir: 'random' },
+    ],
+    tunnels: [
+      { x: -1.98, z: -4.9, out: 'up', n: 3 },
+      { x: 0, z: -4.9, out: 'up', n: 3 },
+      { x: 1.98, z: -4.9, out: 'up', n: 3 },
+    ],
+    colors: 6,
+    chunk: [3, 6],
+  },
+  {
+    id: 23,
+    name: 'Tường Box10',
+    challenge: 'Hai bức tường Box10 kẹp hai khiên Box4 tách nhau bởi lối giữa: box lớn chiếm slot lâu, phải chọn thứ tự',
+    target: 2.8,
+    parts: [
+      { mask: rect(-3.05, -0.85, 3.05, 0.45), orient: H, dir: 'random', w: [0, 0, 1], tag: 'wall' },
+      { mask: rect(-3.05, -5.45, 3.05, -4.15), orient: H, dir: 'random', w: [0, 0, 1], tag: 'wall' },
+      {
+        mask: diff(poly([[-2.0, -1.15], [2.0, -1.15], [3.05, -1.9], [3.05, -3.1], [2.0, -3.85], [-2.0, -3.85], [-3.05, -3.1], [-3.05, -1.9]]), rect(-0.4, -4, 0.4, -1)),
+        orient: V, dir: 'random', w: [5, 1, 0],
+      },
+    ],
+    ice: 3,
+    colors: 6,
+    chunk: [3, 6],
+  },
+  {
+    id: 30,
+    name: 'Pháo đài 4 tháp',
+    challenge: 'Hard: 4 tháp góc nối bằng tường mỏng, 2 tunnel trong sân bắn ra hai tường bên, box băng nằm sâu, rồng vụn 7 màu',
+    target: 4.2,
+    parts: [
+      { mask: union(rect(-3.05, -1.15, -1.5, 0.45), rect(1.5, -1.15, 3.05, 0.45), rect(-3.05, -5.45, -1.5, -3.85), rect(1.5, -5.45, 3.05, -3.85)), orient: V, dir: 'random', tag: 'tower' },
+      { mask: union(rect(-1.2, -0.25, 1.2, 0.45), rect(-1.2, -5.45, 1.2, -4.75)), orient: H, dir: 'random' },
+      { mask: union(rect(-3.05, -3.55, -1.95, -1.45), rect(1.95, -3.55, 3.05, -1.45)), orient: V, dir: 'random' },
+      { mask: union(rect(-1.2, -1.95, 1.2, -0.6), rect(-1.2, -4.4, 1.2, -3.05)), orient: H, dir: 'random', tag: 'yard' },
+    ],
+    tunnels: [
+      { x: -0.45, z: -2.5, out: 'left', n: 4 },
+      { x: 0.45, z: -2.5, out: 'right', n: 4 },
+    ],
+    ice: 5,
+    iceDeep: true,
+    colors: 7,
+    chunk: [2, 4],
+    minExpert: 0.9,
+  },
+  {
+    id: 32,
+    name: 'Phễu dưới băng chuyền',
+    challenge: 'Băng chuyền ở trên, bên dưới là cái phễu thu hẹp dần và hai chân: box ở đáy phễu phải chờ mở đường',
+    target: 1.5,
+    parts: [
+      { mask: poly([[-3.05, -1.2], [3.05, -1.2], [0.85, -5.5], [-0.85, -5.5]]), orient: V, dir: 'random' },
+      { mask: union(rect(-3.05, -5.45, -1.95, -3.4), rect(1.95, -5.45, 3.05, -3.4)), orient: V, dir: 'random' },
+    ],
+    conveyors: [{ z: -0.6, n: 10, dir: 'left-to-right' }],
+    colors: 8,
+    chunk: [3, 6],
+  },
+  {
+    id: 33,
+    name: 'Chữ X băng',
+    challenge: 'Hai dải chéo cắt nhau thành chữ X, box băng nằm ở tâm: phải mở các nhánh trước rồi mới phá được băng',
+    target: 3.0,
+    parts: [
+      { mask: inter(rect(-3.05, -5.45, 3.05, 0.45), union((x, z) => Math.abs(x - (z + 2.5) * 1.02) <= 1.5, (x, z) => Math.abs(x + (z + 2.5) * 1.02) <= 1.5)), orient: V, dir: 'random' },
+    ],
+    ice: 6,
+    iceDeep: true,
+    colors: 6,
+    chunk: [3, 5],
+  },
+  {
+    id: 38,
+    name: 'Hoa 4 cánh tunnel',
+    challenge: '4 tunnel ở nhụy hoa bắn ra 4 lối trống giữa các cánh, cuối mỗi lối có box chặn: mở cánh và chốt nào trước',
+    target: 2.1,
+    parts: [
+      { mask: diff(union(rect(-3.05, -1.95, -0.65, 0.45), rect(0.65, -1.95, 3.05, 0.45), rect(-3.05, -5.45, -0.65, -3.05), rect(0.65, -5.45, 3.05, -3.05)), (x, z) => Math.abs(x) + Math.abs(z + 2.5) < 1.85), orient: V, dir: 'out', pin: 0.3, c: [0, -2.5] },
+      { mask: union(rect(-0.6, -0.3, 0.6, 0.45), rect(-0.6, -5.45, 0.6, -4.7)), orient: H, dir: 'random', tag: 'cap' },
+      { mask: union(rect(-3.05, -3.05, -2.4, -1.95), rect(2.4, -3.05, 3.05, -1.95)), orient: V, dir: 'random', tag: 'cap' },
+    ],
+    tunnels: [
+      { x: 0, z: -1.6, out: 'up', n: 3 },
+      { x: 0, z: -3.4, out: 'down', n: 3 },
+      { x: -0.8, z: -2.5, out: 'left', n: 3 },
+      { x: 0.8, z: -2.5, out: 'right', n: 3 },
+    ],
+    colors: 6,
+    chunk: [3, 5],
   },
 ];

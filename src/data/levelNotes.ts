@@ -23,19 +23,19 @@ export const LEVEL_NOTES: Record<number, LevelNote> = {
     "redesigned": false
   },
   "4": {
-    "name": "Khối nhỏ hai cánh",
-    "challenge": "Box ngang hai bên mở dần vào giữa",
-    "redesigned": false
+    "name": "Cánh bướm",
+    "challenge": "Hai cánh box ngang mở ra hai bên, thân giữa là cột dọc: lấy từ mép cánh vào trong",
+    "redesigned": true
   },
   "5": {
-    "name": "Khối lớn 7 màu",
-    "challenge": "Khối rộng hơn, nhiều màu hơn, nhịp nhanh hơn",
-    "redesigned": false
+    "name": "Ba tầng so le",
+    "challenge": "Ba dải box lệch nhau, giữa các dải có lối trống: box dọc ở dải giữa bị hai dải ngang chặn",
+    "redesigned": true
   },
   "6": {
-    "name": "Khối đặc 49 box",
-    "challenge": "Nhiều tầng box, kiểm tra kỹ năng trước khi có element; mở khóa Shuffle",
-    "redesigned": false
+    "name": "Vòng bát giác có lõi",
+    "challenge": "Vành bát giác bao quanh một lõi nhỏ, giữa vành và lõi là lối trống: mở vành để lõi có đường ra; mở khóa Shuffle",
+    "redesigned": true
   },
   "7": {
     "name": "Giới thiệu Tunnel",
@@ -48,9 +48,9 @@ export const LEVEL_NOTES: Record<number, LevelNote> = {
     "redesigned": true
   },
   "9": {
-    "name": "Khung vuông rỗng",
-    "challenge": "Khung 43 box quanh lỗ giữa, 4 màu; mở khóa Boost",
-    "redesigned": false
+    "name": "Cửa sổ 2 ô",
+    "challenge": "Khung cửa sổ dày có 2 ô trống, 4 màu: box trên khung chặn nhau ở các góc giao; mở khóa Boost",
+    "redesigned": true
   },
   "10": {
     "name": "Hành lang",
@@ -113,13 +113,13 @@ export const LEVEL_NOTES: Record<number, LevelNote> = {
     "redesigned": true
   },
   "22": {
-    "name": "Tunnel bị khóa",
-    "challenge": "3 tunnel ở đáy, đường lên bị các cột box chặn, phải dọn đúng cột để tunnel nhả bus",
+    "name": "Ba cột đền",
+    "challenge": "3 tunnel dưới chân 3 cột box, mái ngang phía trên: dọn đúng cột để tunnel nhả bus",
     "redesigned": true
   },
   "23": {
     "name": "Tường Box10",
-    "challenge": "Hai bức tường Box10 kẹp lõi Box4: box lớn chiếm slot lâu, phải chọn thứ tự để không kẹt slot",
+    "challenge": "Hai bức tường Box10 kẹp hai khiên Box4 tách nhau bởi lối giữa: box lớn chiếm slot lâu, phải chọn thứ tự",
     "redesigned": true
   },
   "24": {
@@ -153,8 +153,8 @@ export const LEVEL_NOTES: Record<number, LevelNote> = {
     "redesigned": true
   },
   "30": {
-    "name": "Pháo đài",
-    "challenge": "Hard: 2 tunnel trong sân bắn ra hai bên tường, góc tường đóng băng, rồng vụn 7 màu",
+    "name": "Pháo đài 4 tháp",
+    "challenge": "Hard: 4 tháp góc nối bằng tường mỏng, 2 tunnel trong sân bắn ra hai tường bên, box băng nằm sâu, rồng vụn 7 màu",
     "redesigned": true
   },
   "31": {
@@ -163,13 +163,13 @@ export const LEVEL_NOTES: Record<number, LevelNote> = {
     "redesigned": true
   },
   "32": {
-    "name": "Băng chuyền trên",
-    "challenge": "Băng chuyền ở trên, khối bên dưới hướng xuống và ngang",
-    "redesigned": false
+    "name": "Phễu dưới băng chuyền",
+    "challenge": "Băng chuyền ở trên, bên dưới là cái phễu thu hẹp dần và hai chân: box ở đáy phễu phải chờ mở đường",
+    "redesigned": true
   },
   "33": {
-    "name": "Dây chuyền băng",
-    "challenge": "Băng nằm sâu trong cột: phải mở cột trước, rồi mới có box bắn trúng băng",
+    "name": "Chữ X băng",
+    "challenge": "Hai dải chéo cắt nhau thành chữ X, box băng nằm ở tâm: phải mở các nhánh trước rồi mới phá được băng",
     "redesigned": true
   },
   "34": {
@@ -193,8 +193,8 @@ export const LEVEL_NOTES: Record<number, LevelNote> = {
     "redesigned": true
   },
   "38": {
-    "name": "Ngã tư tunnel",
-    "challenge": "4 tunnel ở tâm bắn ra 4 hướng, mỗi hướng bị một khối chặn: chọn hướng nào mở trước",
+    "name": "Hoa 4 cánh tunnel",
+    "challenge": "4 tunnel ở nhụy hoa bắn ra 4 lối trống giữa các cánh, cuối mỗi lối có box chặn: mở cánh và chốt nào trước",
     "redesigned": true
   },
   "39": {
